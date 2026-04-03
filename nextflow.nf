@@ -135,7 +135,7 @@ output:
  path "${newNameFasta}"  ,emit:g0_21_genome00_g0_58 
  path "${newNameGtf}"  ,emit:g0_21_gtfFile10_g0_57 
 
-container 'quay.io/viascientific/pipeline_base_image:1.0'
+container 'quay.io/ummsbiocore/pipeline_base_image:1.0'
 
 when:
 params.run_Download_Genomic_Sources == "yes"
@@ -291,7 +291,7 @@ output:
  path "${genomeName}_custom.fa"  ,emit:g0_58_genome00_g0_52 
  path "${gtfName}_custom_sorted.gtf"  ,emit:g0_58_gtfFile10_g0_53 
 
-container 'quay.io/viascientific/custom_sequence_to_genome_gtf:1.0'
+container 'quay.io/ummsbiocore/custom_sequence_to_genome_gtf:1.0'
 
 when:
 params.add_sequences_to_reference == "yes"
@@ -360,7 +360,7 @@ input:
 output:
  path "${gtfName}.bed"  ,emit:g0_53_bed03_g0_54 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/rnaseq:4.0" : "quay.io/viascientific/rnaseq:4.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/rnaseq:4.0" : "quay.io/ummsbiocore/rnaseq:4.0" }"
 
 when:
 params.run_Download_Genomic_Sources == "yes"
@@ -447,7 +447,7 @@ output:
  path "*/${genomeSizes2}" ,optional:true  ,emit:g0_54_genomeSizes22 
  path "*/${bed2}" ,optional:true  ,emit:g0_54_bed33 
 
-container 'quay.io/viascientific/pipeline_base_image:1.0'
+container 'quay.io/ummsbiocore/pipeline_base_image:1.0'
 stageInMode 'copy'
 
 script:
@@ -704,7 +704,7 @@ input:
 output:
  path "salmon_${name}"  ,emit:g1_9_outputDir00_g1_14 
 
-container 'quay.io/viascientific/salmon:1.0'
+container 'quay.io/ummsbiocore/salmon:1.0'
 
 when:
 runSalmonBamCount == "yes"
@@ -1039,7 +1039,7 @@ output:
  val "_des"  ,emit:g2_24_postfix10_g2_33 
  path "DE_reports/outputs/*_all_deseq2_results.tsv"  ,emit:g2_24_outputFile21_g2_33 
 
-container 'quay.io/viascientific/de_module:4.0'
+container 'quay.io/ummsbiocore/de_module:4.0'
 stageOutMode 'copy'
 
 when:
@@ -1199,7 +1199,7 @@ output:
  val "_lv"  ,emit:g2_25_postfix10_g2_41 
  path "DE_reports/outputs/*_all_limmaVoom_results.tsv"  ,emit:g2_25_outputFile21_g2_41 
 
-container 'quay.io/viascientific/de_module:4.0'
+container 'quay.io/ummsbiocore/de_module:4.0'
 
 when:
 run_limmaVoom == 'yes'
@@ -1359,7 +1359,7 @@ output:
  path "GSEA_reports"  ,emit:g2_33_outputFile01_g2_37 
  path "GSEA"  ,emit:g2_33_outputFile11 
 
-container 'quay.io/viascientific/gsea_module:1.0.0'
+container 'quay.io/ummsbiocore/gsea_module:1.0.0'
 
 // SET second output to "{GSEA,outputs}" when launched apps can reach parent directory
 
@@ -1502,7 +1502,7 @@ input:
 output:
  path "{*.Rmd,*.html,inputs,outputs,GSEA}"  ,emit:g2_37_outputDir00 
 
-container 'quay.io/viascientific/de_module:2.1.0'
+container 'quay.io/ummsbiocore/de_module:2.1.0'
 
 script:
 
@@ -1535,7 +1535,7 @@ output:
  path "GSEA_reports"  ,emit:g2_41_outputFile01_g2_39 
  path "GSEA"  ,emit:g2_41_outputFile11 
 
-container 'quay.io/viascientific/gsea_module:1.0.0'
+container 'quay.io/ummsbiocore/gsea_module:1.0.0'
 
 // SET second output to "{GSEA,outputs}" when launched apps can reach parent directory
 
@@ -1678,7 +1678,7 @@ input:
 output:
  path "{*.Rmd,*.html,inputs,outputs,GSEA}"  ,emit:g2_39_outputDir00 
 
-container 'quay.io/viascientific/de_module:2.1.0'
+container 'quay.io/ummsbiocore/de_module:2.1.0'
 
 script:
 
